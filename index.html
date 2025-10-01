@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transform your home with SmartHome Pro's intelligent automation solutions. Easy setup, energy saving, and 24/7 support for lighting, climate, security, and more.">
+    <meta name="keywords" content="smart home, home automation, smart lighting, climate control, home security, energy saving, remote access">
+    <meta name="author" content="SmartHome Pro">
+    <meta property="og:title" content="SmartHome Pro - Intelligent Living Solutions">
+    <meta property="og:description" content="Experience the future of living with cutting-edge smart home solutions. Control everything with a touch, voice, or automatically.">
+    <meta property="og:type" content="website">
+    <title>SmartHome Pro - Intelligent Living Solutions | Home Automation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav" aria-label="Main navigation">
+            <div class="nav-brand">
+                <i class="fas fa-home" aria-hidden="true"></i>
+                <span>SmartHome Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#demo">Demo</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero/Welcome Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Transform Your Home Into a <span class="highlight">Smart Haven</span></h1>
+                    <p class="hero-subtitle">Experience the future of living with our cutting-edge smart home solutions. Control everything with a touch, voice, or automatically.</p>
+                    <button class="cta-button">
+                        <span>Get Started Today</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="hero-visual">
+                    <div class="tablet-container">
+                        <div class="smart-tablet">
+                            <div class="tablet-screen">
+                                <div class="tablet-header">
+                                    <div class="time">2:34 PM</div>
+                                    <div class="date">Today, Jan 23</div>
+                                    <div class="battery-indicator">
+                                        <i class="fas fa-battery-three-quarters"></i>
+                                        <span>87%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="tablet-content">
+                                    <div class="welcome-section">
+                                        <h3>Welcome Home, Sarah</h3>
+                                        <p>Everything is running smoothly</p>
+                                    </div>
+                                    
+                                    <div class="controls-grid">
+                                        <div class="control-card lights-control">
+                                            <div class="control-header">
+                                                <i class="fas fa-lightbulb"></i>
+                                                <span>Living Room</span>
+                                            </div>
+                                            <div class="control-status">
+                                                <span class="status-text">On</span>
+                                                <div class="toggle-switch active" data-control="lights">
+                                                    <div class="toggle-slider"></div>
+                                                </div>
+                                            </div>
+                                            <div class="brightness-control">
+                                                <input type="range" class="brightness-slider" min="0" max="100" value="75">
+                                                <span class="brightness-value">75%</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="control-card temperature-control">
+                                            <div class="control-header">
+                                                <i class="fas fa-thermometer-half"></i>
+                                                <span>Temperature</span>
+                                            </div>
+                                            <div class="temp-display">
+                                                <span class="current-temp">72°F</span>
+                                                <div class="temp-controls">
+                                                    <button class="temp-btn" data-action="decrease">-</button>
+                                                    <button class="temp-btn" data-action="increase">+</button>
+                                                </div>
+                                            </div>
+                                            <div class="temp-mode">
+                                                <span class="mode-text">Auto</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="control-card security-control">
+                                            <div class="control-header">
+                                                <i class="fas fa-shield-alt"></i>
+                                                <span>Security</span>
+                                            </div>
+                                            <div class="security-status">
+                                                <span class="status-indicator active"></span>
+                                                <span class="status-text">Armed</span>
+                                                <div class="toggle-switch active" data-control="security">
+                                                    <div class="toggle-slider"></div>
+                                                </div>
+                                            </div>
+                                            <div class="security-details">
+                                                <small>All sensors active</small>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="control-card music-control">
+                                            <div class="control-header">
+                                                <i class="fas fa-music"></i>
+                                                <span>Music</span>
+                                            </div>
+                                            <div class="music-info">
+                                                <span class="song-title">Relaxing Jazz</span>
+                                                <div class="music-controls">
+                                                    <button class="music-btn"><i class="fas fa-backward"></i></button>
+                                                    <button class="music-btn play-pause"><i class="fas fa-pause"></i></button>
+                                                    <button class="music-btn"><i class="fas fa-forward"></i></button>
+                                                </div>
+                                                <div class="volume-control">
+                                                    <i class="fas fa-volume-down"></i>
+                                                    <input type="range" class="volume-slider" min="0" max="100" value="65">
+                                                    <i class="fas fa-volume-up"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="control-card energy-control">
+                                            <div class="control-header">
+                                                <i class="fas fa-bolt"></i>
+                                                <span>Energy</span>
+                                            </div>
+                                            <div class="energy-stats">
+                                                <span class="energy-usage">2.4 kW</span>
+                                                <span class="energy-label">Current Usage</span>
+                                            </div>
+                                            <div class="energy-savings">
+                                                <small>15% below average</small>
+                                            </div>
+                                            <div class="energy-toggle">
+                                                <span>Eco Mode</span>
+                                                <div class="toggle-switch active" data-control="eco">
+                                                    <div class="toggle-slider"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="control-card camera-control">
+                                            <div class="control-header">
+                                                <i class="fas fa-video"></i>
+                                                <span>Cameras</span>
+                                            </div>
+                                            <div class="camera-status">
+                                                <span class="camera-count">4</span>
+                                                <span class="camera-label">Active</span>
+                                                <div class="toggle-switch active" data-control="cameras">
+                                                    <div class="toggle-slider"></div>
+                                                </div>
+                                            </div>
+                                            <div class="camera-preview">
+                                                <div class="preview-dot"></div>
+                                                <div class="preview-dot"></div>
+                                                <div class="preview-dot"></div>
+                                                <div class="preview-dot active"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="control-card door-control">
+                                            <div class="control-header">
+                                                <i class="fas fa-door-open"></i>
+                                                <span>Front Door</span>
+                                            </div>
+                                            <div class="door-status">
+                                                <span class="status-text">Locked</span>
+                                                <div class="toggle-switch active" data-control="door">
+                                                    <div class="toggle-slider"></div>
+                                                </div>
+                                            </div>
+                                            <div class="door-details">
+                                                <small>Smart lock engaged</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="control-card blinds-control">
+                                            <div class="control-header">
+                                                <i class="fas fa-window-maximize"></i>
+                                                <span>Blinds</span>
+                                            </div>
+                                            <div class="blinds-position">
+                                                <span class="position-text">50%</span>
+                                                <div class="blinds-controls">
+                                                    <button class="blinds-btn" data-action="up"><i class="fas fa-chevron-up"></i></button>
+                                                    <button class="blinds-btn" data-action="down"><i class="fas fa-chevron-down"></i></button>
+                                                </div>
+                                            </div>
+                                            <div class="blinds-mode">
+                                                <span class="mode-text">Auto</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="control-card garden-control">
+                                            <div class="control-header">
+                                                <i class="fas fa-seedling"></i>
+                                                <span>Garden</span>
+                                            </div>
+                                            <div class="garden-status">
+                                                <span class="status-text">Watering</span>
+                                                <div class="toggle-switch active" data-control="garden">
+                                                    <div class="toggle-slider"></div>
+                                                </div>
+                                            </div>
+                                            <div class="garden-details">
+                                                <small>Next: 6:00 AM</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tablet-frame"></div>
+                        </div>
+                        <div class="tablet-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Get started with your smart home in three simple steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Install</h3>
+                    <p>Our professional team installs all smart devices in your home quickly and efficiently. No technical knowledge required.</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Control</h3>
+                    <p>Use our intuitive app or voice commands to control lights, temperature, security, and more from anywhere.</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>Automate</h3>
+                    <p>Set up smart routines and schedules. Your home learns your preferences and adapts automatically.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comprehensive Smart Home Features</h2>
+                <p>Everything you need to create the perfect smart home experience</p>
+            </div>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Smart Lighting</h3>
+                    <p>Control brightness, color, and schedules. Create the perfect ambiance for any occasion with voice or app control.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <h3>Climate Control</h3>
+                    <p>Maintain optimal temperature and humidity. Save energy with intelligent heating and cooling automation.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Advanced Security</h3>
+                    <p>24/7 monitoring with smart cameras, door locks, and motion sensors. Get instant alerts on your phone.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Entertainment</h3>
+                    <p>Multi-room audio, smart TV integration, and voice-controlled entertainment throughout your home.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-window-maximize"></i>
+                    </div>
+                    <h3>Smart Curtains</h3>
+                    <p>Automated blinds and curtains that adjust based on time of day, temperature, or your preferences.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Instant Notifications</h3>
+                    <p>Stay informed with real-time alerts about your home's status, security events, and system updates.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose SmartHome Pro</h2>
+                <p>We make smart living simple, efficient, and reliable</p>
+            </div>
+            <div class="why-us-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Easy Setup</h3>
+                    <p>Professional installation and configuration included. We handle everything so you can start enjoying your smart home immediately.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Energy Saving</h3>
+                    <p>Reduce your energy bills by up to 30% with intelligent automation that optimizes power consumption throughout your home.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Remote Access</h3>
+                    <p>Control your home from anywhere in the world. Check security cameras, adjust temperature, and manage devices remotely.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Our expert support team is always available to help. Get assistance anytime via phone, chat, or email.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Try It Yourself</h2>
+                <p>Experience smart home control with our interactive demo</p>
+            </div>
+            <div class="demo-container">
+                <div class="demo-controls">
+                    <h3>Interactive Controls</h3>
+                    <p>Click the buttons below to see how easy it is to control your smart home</p>
+                    <div class="demo-buttons">
+                        <button class="demo-btn" data-demo="lights">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Toggle Lights</span>
+                        </button>
+                        <button class="demo-btn" data-demo="curtains">
+                            <i class="fas fa-window-maximize"></i>
+                            <span>Open/Close Curtains</span>
+                        </button>
+                        <button class="demo-btn" data-demo="temp">
+                            <i class="fas fa-thermometer-half"></i>
+                            <span>Adjust Temperature</span>
+                        </button>
+                        <button class="demo-btn" data-demo="security">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Arm Security</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="demo-visual">
+                    <div class="demo-house">
+                        <i class="fas fa-home"></i>
+                        <div class="demo-status">Ready to control</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Join thousands of happy smart home owners</p>
+            </div>
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"SmartHome Pro transformed our house into a modern, efficient home. The energy savings alone paid for the system in less than a year!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <span>Homeowner, California</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The installation was seamless and the app is incredibly intuitive. I can control everything from my phone, even when I'm traveling."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <span>Business Owner, New York</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Best investment we've made for our home. The security features give us peace of mind, and the automation makes life so much easier."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Emily Rodriguez</h4>
+                            <span>Family of 4, Texas</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Choose Your Plan</h2>
+                <p>Flexible pricing options to fit your needs and budget</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Basic</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">999</span>
+                            <span class="period">/one-time</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Smart lighting (5 bulbs)</li>
+                        <li><i class="fas fa-check"></i> Basic climate control</li>
+                        <li><i class="fas fa-check"></i> Mobile app access</li>
+                        <li><i class="fas fa-check"></i> Voice control integration</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                    </ul>
+                    <button class="pricing-btn">Get Started</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3>Advanced</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">2,499</span>
+                            <span class="period">/one-time</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Smart lighting (15 bulbs)</li>
+                        <li><i class="fas fa-check"></i> Advanced climate control</li>
+                        <li><i class="fas fa-check"></i> Security system (4 cameras)</li>
+                        <li><i class="fas fa-check"></i> Smart door locks</li>
+                        <li><i class="fas fa-check"></i> Entertainment integration</li>
+                        <li><i class="fas fa-check"></i> Energy monitoring</li>
+                        <li><i class="fas fa-check"></i> Priority phone support</li>
+                    </ul>
+                    <button class="pricing-btn">Get Started</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Premium</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">4,999</span>
+                            <span class="period">/one-time</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited smart devices</li>
+                        <li><i class="fas fa-check"></i> Whole-home automation</li>
+                        <li><i class="fas fa-check"></i> Advanced security (8+ cameras)</li>
+                        <li><i class="fas fa-check"></i> Smart curtains & blinds</li>
+                        <li><i class="fas fa-check"></i> Multi-room audio</li>
+                        <li><i class="fas fa-check"></i> Garden irrigation system</li>
+                        <li><i class="fas fa-check"></i> Custom automation scenes</li>
+                        <li><i class="fas fa-check"></i> 24/7 dedicated support</li>
+                    </ul>
+                    <button class="pricing-btn">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about SmartHome Pro</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How long does installation take?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Most installations are completed within 4-8 hours, depending on the size of your home and the package you choose. Our professional team works efficiently to minimize disruption to your daily routine.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is my existing home compatible?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! SmartHome Pro works with most existing homes. Our systems are designed to integrate seamlessly with your current electrical setup. We'll conduct a free assessment to ensure compatibility before installation.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What happens if my internet goes down?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Your smart home devices will continue to function with their last settings. Many features like lighting and climate control have local control options. Once internet is restored, full functionality returns automatically.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I upgrade my plan later?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our modular system allows you to start with a basic package and add devices or upgrade to a higher tier anytime. Contact our support team to discuss upgrade options and pricing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Upgrade Your Home?</h2>
+                <p>Experience the future of living with SmartHome Pro. Our team is ready to help you get started.</p>
+                <button class="cta-button-large">
+                    <span>Request a Demo</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <p class="cta-subtext">Free consultation • No obligation • Expert guidance</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <i class="fas fa-home"></i>
+                        <span>SmartHome Pro</span>
+                    </div>
+                    <p>Transforming houses into intelligent homes with cutting-edge automation technology.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#pricing">Pricing</a></li>
+                            <li><a href="#demo">Demo</a></li>
+                            <li><a href="#how-it-works">How It Works</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#why-us">About Us</a></li>
+                            <li><a href="#testimonials">Testimonials</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#faq">FAQ</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SmartHome Pro. All rights reserved. Built with care for intelligent living.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification system for warnings and alerts -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

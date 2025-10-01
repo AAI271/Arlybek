@@ -1,0 +1,2056 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-orange: #ff6b35;
+  --primary-orange-light: #ff8c5a;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --background: #ffffff;
+  --surface: #f8f9fa;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --shadow-light: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.2);
+  --border-radius: 16px;
+  --border-radius-large: 24px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root.dark-theme {
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-light: #999999;
+  --background: #1a1a1a;
+  --surface: #2a2a2a;
+  --glass-bg: rgba(0, 0, 0, 0.3);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow-light: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--background);
+  overflow-x: hidden;
+  transition: var(--transition); /* Added smooth transition for theme changes */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: var(--transition);
+}
+
+:root.dark-theme .header {
+  background: rgba(26, 26, 26, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.nav-brand i {
+  color: var(--primary-orange);
+  font-size: 1.5rem;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-menu a:hover {
+  color: var(--primary-orange);
+}
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-orange);
+  transition: var(--transition);
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  gap: 4px;
+}
+
+.nav-toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--text-primary);
+  transition: var(--transition);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  padding-top: 80px;
+  transition: var(--transition); /* Added smooth transition for theme changes */
+}
+
+:root.dark-theme .hero {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.highlight {
+  color: var(--primary-orange);
+  -webkit-text-fill-color: var(--primary-orange);
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--primary-orange);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: var(--border-radius);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-medium);
+}
+
+.cta-button:hover {
+  background: var(--primary-orange-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-heavy);
+}
+
+/* Smart Tablet Interface */
+.tablet-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 800px; /* Made tablet container even bigger */
+  perspective: 1000px;
+  position: relative;
+}
+
+.smart-tablet {
+  position: relative;
+  width: 700px; /* Made tablet much wider for proper tablet proportions */
+  height: 500px; /* Made tablet taller for proper tablet proportions */
+  transform-style: preserve-3d;
+  animation: tabletFloat 6s ease-in-out infinite;
+}
+
+.tablet-screen {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 30px; /* Increased padding for bigger tablet */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition); /* Added smooth transition for theme changes */
+}
+
+:root.dark-theme .tablet-screen {
+  background: linear-gradient(135deg, rgba(42, 42, 42, 0.95), rgba(26, 26, 26, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tablet-content {
+  flex: 1;
+  overflow-y: auto; /* Added scroll functionality */
+  overflow-x: hidden;
+  padding-right: 8px; /* Increased padding for scrollbar */
+}
+
+.tablet-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tablet-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.tablet-content::-webkit-scrollbar-thumb {
+  background: var(--primary-orange);
+  border-radius: 3px;
+}
+
+.tablet-content::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-orange-light);
+}
+
+.tablet-frame {
+  position: absolute;
+  top: -8px; /* Adjusted frame positioning for bigger tablet */
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  background: linear-gradient(135deg, #333, #666);
+  border-radius: 28px;
+  z-index: -1;
+}
+
+.tablet-glow {
+  position: absolute;
+  top: -30px; /* Adjusted glow positioning for bigger tablet */
+  left: -30px;
+  right: -30px;
+  bottom: -30px;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.3) 0%, transparent 70%);
+  border-radius: 60px;
+  z-index: -2;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.tablet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px; /* Increased margin for bigger tablet */
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.time {
+  font-size: 1.4rem; /* Increased font size for bigger tablet */
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.date {
+  font-size: 1rem; /* Increased font size for bigger tablet */
+  color: var(--text-secondary);
+}
+
+.battery-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem; /* Increased font size for bigger tablet */
+  color: var(--text-secondary);
+}
+
+.battery-indicator i {
+  color: #4caf50;
+}
+
+.welcome-section {
+  margin-bottom: 20px; /* Increased margin for bigger tablet */
+  flex-shrink: 0;
+}
+
+.welcome-section h3 {
+  font-size: 1.3rem; /* Increased font size for bigger tablet */
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.welcome-section p {
+  font-size: 0.9rem; /* Increased font size for bigger tablet */
+  color: var(--text-secondary);
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Changed from 3 to 2 columns for better tablet layout */
+  gap: 18px; /* Increased gap for bigger tablet */
+  flex: 1;
+  padding-bottom: 15px;
+}
+
+.control-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px; /* Increased border radius for bigger tablet */
+  padding: 20px; /* Increased padding for bigger tablet */
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  min-height: 110px; /* Increased min height for bigger tablet */
+  display: flex;
+  flex-direction: column;
+}
+
+:root.dark-theme .control-card {
+  background: rgba(42, 42, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.control-header {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Increased gap for bigger tablet */
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.control-header i {
+  color: var(--primary-orange);
+  font-size: 1rem; /* Increased icon size for bigger tablet */
+}
+
+.control-header span {
+  font-size: 0.85rem; /* Increased font size for bigger tablet */
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Light Control Styles */
+.lights-control .control-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.status-text {
+  font-size: 0.9rem; /* Increased font size for bigger tablet */
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.toggle-switch {
+  width: 45px; /* Made toggle switch bigger */
+  height: 24px;
+  background: #ddd;
+  border-radius: 24px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-switch.active {
+  background: var(--primary-orange);
+}
+
+.toggle-slider {
+  width: 20px; /* Made slider bigger */
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch.active .toggle-slider {
+  transform: translateX(21px); /* Adjusted for bigger toggle */
+}
+
+/* Temperature Control Styles */
+.temp-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.current-temp {
+  font-size: 1.4rem; /* Increased font size for bigger tablet */
+  font-weight: 700;
+  color: var(--primary-orange);
+}
+
+.temp-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.temp-btn {
+  width: 24px; /* Made buttons bigger */
+  height: 24px;
+  border: none;
+  background: var(--primary-orange);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.8rem; /* Increased font size */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.temp-btn:hover {
+  background: var(--primary-orange-light);
+  transform: scale(1.1);
+}
+
+.temp-mode {
+  text-align: center;
+  margin-top: auto;
+}
+
+.mode-text {
+  font-size: 0.8rem; /* Increased font size for bigger tablet */
+  color: var(--text-secondary);
+  background: rgba(255, 107, 53, 0.1);
+  padding: 3px 8px; /* Increased padding */
+  border-radius: 8px;
+}
+
+/* Security Control Styles */
+.security-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.status-indicator {
+  width: 10px; /* Made indicator bigger */
+  height: 10px;
+  border-radius: 50%;
+  background: #ddd;
+}
+
+.status-indicator.active {
+  background: #4caf50;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.security-details {
+  margin-top: auto;
+}
+
+.security-details small {
+  color: var(--text-light);
+  font-size: 0.75rem; /* Increased font size for bigger tablet */
+}
+
+/* Music Control Styles */
+.music-info {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.song-title {
+  font-size: 0.85rem; /* Increased font size for bigger tablet */
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.music-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px; /* Increased gap */
+  margin-bottom: 8px;
+}
+
+.music-btn {
+  width: 28px; /* Made buttons bigger */
+  height: 28px;
+  border: none;
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--primary-orange);
+  border-radius: 50%;
+  font-size: 0.7rem; /* Increased font size */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.music-btn:hover {
+  background: var(--primary-orange);
+  color: white;
+}
+
+.play-pause {
+  background: var(--primary-orange);
+  color: white;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Increased gap */
+  margin-top: auto;
+}
+
+.volume-control i {
+  font-size: 0.7rem; /* Increased icon size */
+  color: var(--text-secondary);
+}
+
+.volume-slider {
+  flex: 1;
+  height: 3px; /* Made slider thicker */
+  background: #ddd;
+  border-radius: 2px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px; /* Made thumb bigger */
+  height: 10px;
+  background: var(--primary-orange);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Energy Control Styles */
+.energy-stats {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.energy-usage {
+  font-size: 1.2rem; /* Increased font size for bigger tablet */
+  font-weight: 700;
+  color: var(--primary-orange);
+  display: block;
+}
+
+.energy-label {
+  font-size: 0.75rem; /* Increased font size for bigger tablet */
+  color: var(--text-secondary);
+}
+
+.energy-savings {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.energy-savings small {
+  color: #4caf50;
+  font-size: 0.75rem; /* Increased font size for bigger tablet */
+}
+
+.energy-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.energy-toggle span {
+  font-size: 0.8rem; /* Increased font size for bigger tablet */
+  color: var(--text-secondary);
+}
+
+/* Camera Control Styles */
+.camera-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.camera-count {
+  font-size: 1.2rem; /* Increased font size for bigger tablet */
+  font-weight: 700;
+  color: var(--primary-orange);
+}
+
+.camera-label {
+  font-size: 0.75rem; /* Increased font size for bigger tablet */
+  color: var(--text-secondary);
+}
+
+.camera-preview {
+  display: flex;
+  justify-content: center;
+  gap: 4px; /* Increased gap */
+  margin-top: auto;
+}
+
+.preview-dot {
+  width: 6px; /* Made dots bigger */
+  height: 6px;
+  border-radius: 50%;
+  background: #ddd;
+}
+
+.preview-dot.active {
+  background: var(--primary-orange);
+}
+
+/* Notification System Styles */
+.notification-container {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notification {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  min-width: 300px;
+  transform: translateX(100%);
+  animation: slideInNotification 0.3s ease forwards;
+  position: relative;
+  transition: var(--transition); /* Added smooth transition for theme changes */
+}
+
+:root.dark-theme .notification {
+  background: rgba(42, 42, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.notification.warning {
+  border-left: 4px solid #ff9800;
+}
+
+.notification.error {
+  border-left: 4px solid #f44336;
+}
+
+.notification.success {
+  border-left: 4px solid #4caf50;
+}
+
+.notification.info {
+  border-left: 4px solid #2196f3;
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.notification-icon {
+  font-size: 1.2rem;
+}
+
+.notification.warning .notification-icon {
+  color: #ff9800;
+}
+
+.notification.error .notification-icon {
+  color: #f44336;
+}
+
+.notification.success .notification-icon {
+  color: #4caf50;
+}
+
+.notification.info .notification-icon {
+  color: #2196f3;
+}
+
+.notification-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.notification-message {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.notification-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.notification-close:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-primary);
+}
+
+@keyframes slideInNotification {
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutNotification {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Tablet Animations */
+@keyframes tabletFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotateY(-5deg);
+  }
+  50% {
+    transform: translateY(-15px) rotateY(5deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Section Headers */
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.section-header p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Features Section */
+.features {
+  padding: 6rem 0;
+  background: var(--surface);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  padding: 2.5rem;
+  text-align: center;
+  transition: var(--transition);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+:root.dark-theme .feature-card {
+  background: rgba(42, 42, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: white;
+  box-shadow: var(--shadow-medium);
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.feature-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* About Section */
+.about {
+  padding: 6rem 0;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+
+.stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-orange);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Services Section */
+.services {
+  padding: 6rem 0;
+  background: var(--surface);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.service-card {
+  padding: 2rem;
+  text-align: center;
+  transition: var(--transition);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+:root.dark-theme .service-card {
+  background: rgba(42, 42, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.service-card i {
+  font-size: 3rem;
+  color: var(--primary-orange);
+  margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.service-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Testimonials Section */
+.testimonials {
+  padding: 6rem 0;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.testimonial-card {
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  transition: var(--transition);
+}
+
+:root.dark-theme .testimonial-card {
+  background: rgba(42, 42, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.testimonial-content {
+  margin-bottom: 2rem;
+}
+
+.testimonial-content p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.author-avatar {
+  width: 50px;
+  height: 50px;
+  background: var(--primary-orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.author-info h4 {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.author-info span {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.footer {
+  background: var(--text-primary);
+  color: white;
+  padding: 4rem 0 2rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4rem;
+  margin-bottom: 2rem;
+}
+
+.footer-brand p {
+  color: #cccccc;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.brand-logo i {
+  color: var(--primary-orange);
+  font-size: 2rem;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.link-group h4 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.link-group ul {
+  list-style: none;
+}
+
+.link-group ul li {
+  margin-bottom: 0.5rem;
+}
+
+.link-group ul li a {
+  color: #cccccc;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.link-group ul li a:hover {
+  color: var(--primary-orange);
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cccccc;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  background: var(--primary-orange);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2rem;
+  text-align: center;
+  color: #cccccc;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 100vh;
+    padding-top: 60px; /* Reduced from 80px */
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 0.5rem; /* Reduced gap to bring tablet closer */
+  }
+
+  .hero-title {
+    font-size: 1.6rem; /* Reduced title size */
+    margin-bottom: 0.3rem; /* Minimal margin */
+    line-height: 1.1; /* Tighter line height */
+  }
+
+  .hero-subtitle {
+    font-size: 0.85rem; /* Smaller subtitle */
+    margin-bottom: 0.5rem; /* Minimal margin */
+  }
+
+  .cta-button {
+    display: none; /* Hide CTA button on mobile to save space */
+  }
+
+  .tablet-container {
+    height: 420px; /* Reduced height to fit in viewport */
+    margin-top: 0; /* Remove any top margin */
+  }
+
+  .smart-tablet {
+    width: 360px; /* Slightly smaller tablet */
+    height: 260px; /* Maintained aspect ratio */
+  }
+
+  .tablet-screen {
+    padding: 14px; /* Reduced padding */
+  }
+
+  .controls-grid {
+    grid-template-columns: repeat(2, 1fr); /* Maintained 2 columns on mobile */
+    gap: 10px; /* Reduced gap for mobile */
+  }
+
+  /* Simplified control cards for mobile - only icon and name */
+  .control-card {
+    padding: 12px; /* Reduced padding for mobile */
+    min-height: 70px; /* Reduced min height for mobile */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+
+  /* Hide all complex controls on mobile */
+  .control-card .control-status,
+  .control-card .brightness-control,
+  .control-card .temp-display,
+  .control-card .temp-mode,
+  .control-card .security-status,
+  .control-card .security-details,
+  .control-card .music-info .music-controls,
+  .control-card .volume-control,
+  .control-card .energy-stats,
+  .control-card .energy-savings,
+  .control-card .energy-toggle,
+  .control-card .camera-status,
+  .control-card .camera-preview,
+  .control-card .door-status,
+  .control-card .door-details,
+  .control-card .blinds-position,
+  .control-card .blinds-mode,
+  .control-card .garden-status,
+  .control-card .garden-details {
+    display: none;
+  }
+
+  /* Show only header (icon + name) on mobile */
+  .control-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .control-header i {
+    color: var(--primary-orange);
+    font-size: 1.5rem; /* Larger icon for mobile */
+  }
+
+  .control-header span {
+    font-size: 0.8rem; /* Readable text size */
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* Active state styling for mobile cards */
+  .control-card.mobile-active {
+    background: var(--primary-orange);
+    border-color: var(--primary-orange);
+  }
+
+  .control-card.mobile-active .control-header i,
+  .control-card.mobile-active .control-header span {
+    color: white;
+  }
+
+  /* Special styling for temperature and music cards on mobile */
+  .temperature-control.mobile-slider,
+  .music-control.mobile-slider {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .temperature-control.mobile-slider::after,
+  .music-control.mobile-slider::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--primary-orange);
+    transition: width 0.3s ease;
+    border-radius: 0 0 13px 13px;
+  }
+
+  .temperature-control.mobile-slider::after {
+    width: 60%; /* Default temperature level */
+  }
+
+  .music-control.mobile-slider::after {
+    width: 65%; /* Default volume level */
+  }
+
+  /* Mobile slider value display */
+  .mobile-value {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2px 6px;
+    border-radius: 8px;
+    display: none;
+  }
+
+  .control-card.mobile-slider .mobile-value {
+    display: block;
+  }
+
+  .welcome-section h3 {
+    font-size: 1rem; /* Smaller welcome text */
+  }
+
+  .welcome-section p {
+    font-size: 0.75rem; /* Smaller welcome text */
+  }
+
+  .time {
+    font-size: 1.1rem; /* Smaller time display */
+  }
+
+  .date {
+    font-size: 0.8rem; /* Smaller date display */
+  }
+
+  .battery-indicator {
+    font-size: 0.75rem; /* Smaller battery indicator */
+  }
+
+  .notification-container {
+    top: 70px; /* Moved up closer to header */
+    right: 8px;
+    left: 8px;
+    gap: 5px;
+  }
+
+  .notification {
+    min-width: auto;
+    padding: 8px 10px; /* More compact padding */
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+
+  .notification-header {
+    gap: 5px;
+    margin-bottom: 3px;
+  }
+
+  .notification-icon {
+    font-size: 0.9rem; /* Smaller icon */
+  }
+
+  .notification-title {
+    font-size: 0.75rem; /* Smaller title */
+    font-weight: 600;
+  }
+
+  .notification-message {
+    font-size: 0.7rem; /* Smaller message */
+    line-height: 1.2;
+  }
+
+  .notification-close {
+    top: 4px;
+    right: 4px;
+    font-size: 0.85rem;
+    padding: 2px;
+  }
+
+  .steps-container {
+    flex-direction: column;
+  }
+
+  .step-arrow {
+    transform: rotate(90deg);
+    margin: 1rem 0;
+  }
+
+  .demo-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .demo-house {
+    width: 250px;
+    height: 250px;
+  }
+
+  .demo-house i {
+    font-size: 4rem;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-top: 50px; /* Even less padding */
+  }
+
+  .hero-title {
+    font-size: 1.4rem; /* Smaller title */
+    margin-bottom: 0.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem; /* Smaller subtitle */
+    margin-bottom: 0.4rem;
+  }
+
+  .tablet-container {
+    height: 380px; /* Smaller container */
+  }
+
+  .smart-tablet {
+    width: 320px; /* Smaller tablet */
+    height: 230px; /* Maintained aspect ratio */
+  }
+
+  .tablet-screen {
+    padding: 12px; /* Minimal padding */
+  }
+
+  .controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px; /* Minimal gap */
+  }
+
+  .control-card {
+    padding: 8px; /* Minimal padding */
+    min-height: 60px; /* Smaller cards */
+  }
+
+  .control-header i {
+    font-size: 1.2rem; /* Smaller icon */
+  }
+
+  .control-header span {
+    font-size: 0.7rem; /* Smaller text */
+  }
+
+  .welcome-section h3 {
+    font-size: 0.85rem;
+  }
+
+  .welcome-section p {
+    font-size: 0.65rem;
+  }
+
+  .time {
+    font-size: 0.9rem;
+  }
+
+  .date {
+    font-size: 0.7rem;
+  }
+
+  .battery-indicator {
+    font-size: 0.65rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .section-header p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Added styles for new control cards */
+.door-control .door-status,
+.garden-control .garden-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.door-control .door-details,
+.garden-control .garden-details {
+  margin-top: auto;
+}
+
+.door-control .door-details small,
+.garden-control .garden-details small {
+  color: var(--text-light);
+  font-size: 0.75rem; /* Increased font size for bigger tablet */
+}
+
+.blinds-control .blinds-position {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.position-text {
+  font-size: 1.4rem; /* Increased font size for bigger tablet */
+  font-weight: 700;
+  color: var(--primary-orange);
+}
+
+.blinds-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 3px; /* Increased gap */
+}
+
+.blinds-btn {
+  width: 24px; /* Made buttons bigger */
+  height: 18px;
+  border: none;
+  background: var(--primary-orange);
+  color: white;
+  border-radius: 4px;
+  font-size: 0.7rem; /* Increased font size */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.blinds-btn:hover {
+  background: var(--primary-orange-light);
+  transform: scale(1.1);
+}
+
+.blinds-mode {
+  text-align: center;
+  margin-top: auto;
+}
+
+/* How It Works Section Styles */
+.how-it-works {
+  padding: 6rem 0;
+  background: var(--surface);
+}
+
+.steps-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.step-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius-large);
+  padding: 3rem 2rem;
+  text-align: center;
+  flex: 1;
+  min-width: 250px;
+  max-width: 300px;
+  position: relative;
+  transition: var(--transition);
+}
+
+:root.dark-theme .step-card {
+  background: rgba(42, 42, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.step-number {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: var(--primary-orange);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-medium);
+}
+
+.step-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 140, 90, 0.1));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--primary-orange);
+}
+
+.step-card h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.step-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.step-arrow {
+  font-size: 2rem;
+  color: var(--primary-orange);
+  flex-shrink: 0;
+}
+
+/* Why Us Section Styles */
+.why-us {
+  padding: 6rem 0;
+  background: var(--background);
+}
+
+.why-us-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.why-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius);
+  padding: 2.5rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+:root.dark-theme .why-card {
+  background: rgba(42, 42, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.why-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1.5rem;
+  background: var(--primary-orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: white;
+  box-shadow: var(--shadow-medium);
+}
+
+.why-card h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.why-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Interactive Demo Section Styles */
+.demo-section {
+  padding: 6rem 0;
+  background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-orange-light) 100%);
+  color: white;
+}
+
+.demo-section .section-header h2,
+.demo-section .section-header p {
+  color: white;
+}
+
+.demo-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.demo-controls h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.demo-controls p {
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.demo-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.demo-btn {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius);
+  padding: 1.5rem 1rem;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-btn i {
+  font-size: 2rem;
+}
+
+.demo-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.demo-btn.active {
+  background: white;
+  color: var(--primary-orange);
+  border-color: white;
+}
+
+.demo-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.demo-house {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition: var(--transition);
+}
+
+.demo-house i {
+  font-size: 6rem;
+  color: white;
+}
+
+.demo-status {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+}
+
+.demo-house.active {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.4);
+}
+
+/* Pricing Section Styles */
+.pricing {
+  padding: 6rem 0;
+  background: var(--surface);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius-large);
+  padding: 2.5rem;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+}
+
+:root.dark-theme .pricing-card {
+  background: rgba(42, 42, 42, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.pricing-card.featured {
+  border-color: var(--primary-orange);
+  box-shadow: 0 12px 40px rgba(255, 107, 53, 0.2);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary-orange);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-medium);
+}
+
+.pricing-header h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.price {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.currency {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.amount {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--primary-orange);
+  line-height: 1;
+}
+
+.period {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  align-self: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.pricing-features {
+  list-style: none;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.pricing-features li {
+  padding: 0.75rem 0;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+:root.dark-theme .pricing-features li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pricing-features li i {
+  color: #4caf50;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.pricing-btn {
+  width: 100%;
+  background: var(--primary-orange);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: var(--border-radius);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pricing-btn:hover {
+  background: var(--primary-orange-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* FAQ Section Styles */
+.faq {
+  padding: 6rem 0;
+  background: var(--background);
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+:root.dark-theme .faq-item {
+  background: rgba(42, 42, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1.5rem;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.faq-question:hover {
+  color: var(--primary-orange);
+}
+
+.faq-question i {
+  color: var(--primary-orange);
+  transition: var(--transition);
+}
+
+.faq-item.active .faq-question i {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 500px;
+}
+
+.faq-answer p {
+  padding: 0 1.5rem 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* CTA Section Styles */
+.cta-section {
+  padding: 6rem 0;
+  background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-orange-light) 100%);
+  color: white;
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.cta-content > p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0.95;
+}
+
+.cta-button-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: white;
+  color: var(--primary-orange);
+  border: none;
+  padding: 1.2rem 2.5rem;
+  border-radius: var(--border-radius);
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-heavy);
+  margin-bottom: 1rem;
+}
+
+.cta-button-large:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.cta-subtext {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-top: 1rem;
+}
